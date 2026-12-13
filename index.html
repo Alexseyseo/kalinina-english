@@ -5,118 +5,208 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalinina Maria — Английский для специальных целей (ESP)</title>
 <style>
-:root { --g1:#7c3aed; --g2:#ec4899; --g3:#f59e0b; --ink:#1e1b2e; --soft:#f7f5ff; }
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Segoe UI',Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
-header { position:sticky; top:0; z-index:50; background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-.brand { font-weight:700; font-size:1rem; }
-.brand span { display:block; font-weight:400; font-size:.72rem; opacity:.85; }
-nav { display:flex; gap:14px; flex-wrap:wrap; margin-left:auto; }
-nav a { color:#fff; text-decoration:none; font-size:.9rem; opacity:.92; }
-nav a:hover { opacity:1; text-decoration:underline; }
-.lang-btn { background:rgba(255,255,255,.2); border:2px solid #fff; color:#fff; border-radius:20px; padding:4px 14px; cursor:pointer; font-weight:700; }
-.hero { background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3)); color:#fff; padding:64px 24px; text-align:center; }
-.hero h1 { font-size:2.1rem; max-width:820px; margin:0 auto 14px; }
-.hero p { max-width:720px; margin:0 auto 24px; font-size:1.05rem; }
-.btn { display:inline-block; background:#fff; color:var(--g2); font-weight:700; padding:12px 26px; border-radius:30px; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.18); transition:.2s; margin:4px; }
-.btn:hover { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.25); }
-.btn.small { padding:8px 18px; font-size:.85rem; }
-.btn.ghost { background:rgba(255,255,255,.14); color:#fff; border:2px solid #fff; }
-section { padding:52px 22px; max-width:1150px; margin:0 auto; }
-section:nth-of-type(even) { background:var(--soft); }
-h2 { font-size:1.7rem; margin-bottom:8px; background:linear-gradient(90deg,var(--g1),var(--g2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.section-label { text-transform:uppercase; letter-spacing:2px; font-size:.72rem; color:var(--g2); font-weight:700; }
-.news-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-top:22px; }
-.news-card { background:#fff; border-radius:14px; padding:18px; box-shadow:0 3px 12px rgba(60,40,120,.10); }
-.news-card .tag { display:inline-block; background:linear-gradient(90deg,var(--g2),var(--g3)); color:#fff; font-size:.7rem; font-weight:700; padding:3px 10px; border-radius:10px; margin-bottom:8px; }
-.news-card.warn { border-left:5px solid #ef4444; }
-.news-card.quiz { border-left:5px solid var(--g3); }
-.portfolio-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:22px; }
-.p-card { background:#fff; border-radius:14px; padding:20px; box-shadow:0 3px 12px rgba(60,40,120,.10); border-top:4px solid var(--g3); }
-.p-card h4 { color:var(--g1); margin-bottom:8px; }
-.tab-btn { background:#fff; border:2px solid var(--g1); color:var(--g1); border-radius:22px; padding:8px 16px; margin:4px 6px 4px 0; cursor:pointer; font-weight:600; font-size:.85rem; transition:.2s; }
-.tab-btn.active, .tab-btn:hover { background:linear-gradient(90deg,var(--g1),var(--g2)); color:#fff; }
-.tab-panel { display:none; margin-top:18px; animation:fade .3s; }
-.tab-panel.active { display:block; }
-@keyframes fade { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
-.tab-grid { display:grid; grid-template-columns:minmax(280px,420px) 1fr; gap:24px; align-items:start; }
-.tab-photo { position:relative; }
-.tab-photo img { width:100%; border-radius:16px; box-shadow:0 6px 20px rgba(60,40,120,.18); display:block; }
-.chips { display:flex; flex-wrap:wrap; gap:6px; padding:10px 6px; }
-.chip { background:linear-gradient(90deg,var(--g1),var(--g2)); color:#fff; border-radius:12px; padding:3px 12px; font-size:.75rem; font-weight:600; }
-.tab-body .code { color:var(--g2); font-weight:700; font-size:.8rem; letter-spacing:1px; }
-.mini { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 3px 10px rgba(60,40,120,.08); margin:12px 0; }
-.tab-body h4 { margin:14px 0 6px; color:var(--g1); }
-.tab-body ul, section ul { margin:6px 0 12px 20px; }
-a { color:var(--g2); }
-.resource-cols ul { columns:2; }
-form { display:grid; gap:10px; max-width:480px; }
-input, textarea { padding:10px 12px; border:1.5px solid #d7d2ee; border-radius:10px; font:inherit; }
-footer { background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3)); color:#fff; text-align:center; padding:26px 18px; font-size:.85rem; }
-@media (max-width:760px) { .tab-grid { grid-template-columns:1fr; } nav { margin-left:0; } }
+:root{--ink:#201e3e;--accent:#503cca;--soft:#efedff;--line:#e4e3ef;--muted:#534f69}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1180px,92%);margin:auto}
+a{color:var(--accent);text-underline-offset:4px}
+button,a{touch-action:manipulation}
+button{color:inherit;background:white;font:inherit;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #1661d9;outline-offset:3px}
+[hidden]{display:none!important}
+.mobile,.section-label,.tab-panel{display:none}
+header{background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.actions{display:flex;align-items:center;gap:14px}
+.bar{min-height:84px}
+.bar a,.btn{text-decoration:none}
+.bar a{color:inherit}
+.brand{gap:11px;line-height:1.28;margin-right:auto;font-size:19px}
+.brand small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+nav{gap:clamp(16px,2vw,34px);margin-right:20px}
+nav a,.bar button{font-weight:600;font-size:15px;min-height:44px;display:grid;align-items:center}
+.bar button{width:48px;justify-items:center;border:1px solid var(--line);border-radius:14px}
+.bar #menu{display:none}
+.hero{background:#ebe9ff;border-radius:32px;margin-top:24px;padding:24px 4.7%;display:grid;grid-template-columns:53% 47%;align-items:center}
+.art{width:100%;display:block}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(40px,4.7vw,65px);letter-spacing:-.05em;max-width:16ch}
+.hero p{margin:20px 0 28px;color:#484562;max-width:455px;font-size:clamp(17px,1.45vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 23px;font-weight:650;font-size:16px;border-radius:14px;background:var(--accent);color:white;line-height:1.3}
+.ghost{color:var(--accent);background:white}
+section,.quiz-block,.tab-panel,.q{scroll-margin-top:106px}
+section{margin:60px 0}
+h2{font-size:clamp(29px,3vw,40px);margin-bottom:24px}
+h2+p{margin:-10px 0 24px;color:var(--muted)}
+h3{font-size:24px}
+h4{font-size:20px;margin:24px 0 8px}
+.catalog,.news-grid,.tests-grid,.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tab-btn{border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
+.tab-btn img,.tab-photo img{width:100%;aspect-ratio:2.08;object-fit:cover;display:block}
+.tab-btn img{object-position:center 38%}
+.tab-btn span{display:block;padding:18px 22px 4px;color:var(--muted);font-size:14px;font-weight:550}
+.tab-btn b{display:block;font-size:20px;line-height:1.3;padding:0 22px 22px;letter-spacing:-.02em}
+.tab-btn span::after{content:"↗";position:absolute;right:18px;font-size:22px;line-height:1;color:var(--accent)}
+.tab-btn{position:relative}
+.tab-panel.active{display:block;margin-top:20px}
+.tab-grid{display:grid;grid-template-columns:34% minmax(0,1fr);gap:5%}
+.tab-photo img{border-radius:18px;aspect-ratio:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.chip,.tag{padding:5px 12px;border-radius:10px;background:var(--soft);font-size:15px;color:var(--accent);font-weight:600}
+.tab-body h3{font-size:clamp(26px,3vw,38px);margin:8px 0 20px}
+.mini p,.course-pres p{margin:10px 0}
+.pres-ru,.q-ru,.code{color:var(--muted)}
+.quiz-block,.news-card,#portfolio,.duo{border-radius:22px;padding:clamp(18px,2.4vw,36px);background:#f5f5fb}
+.quiz-block{margin-top:24px}
+.quiz-block h4{margin-top:0}
+.q{margin:18px 0 28px}
+.q-ru{font-size:16px;margin:5px 0 12px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 16px;min-height:48px;border:1.5px solid #ccc9e0;border-radius:12px}
+.opt.correct{background:#dbf6e5;border-color:#22884d;color:#125438}
+.opt.correct:before{content:"✓  "}
+.opt.wrong{background:#ffe5e5;border-color:#be3232;color:#8b1a1a}
+.opt.wrong:before{content:"✕  "}
+.opt:disabled{cursor:default;opacity:1}
+.q-progress,.q-result{font-weight:650;color:var(--accent);margin-bottom:12px}
+.tests-grid,.duo,.resource-cols ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px;row-gap:0}
+.test-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;padding:17px 0;border-top:1px solid var(--line)}
+.test-card h3{font-size:18px;line-height:1.35;letter-spacing:-.01em;grid-column:1}
+.code{font-size:14px}
+.test-card button{grid-area:1/2/3/3}
+.small{font-size:15px;padding:10px 16px}
+.test-card button,#back{background:var(--soft);color:var(--accent)}
+.news-card p{margin:18px 0}
+.news-card:nth-child(2) .tag{background:#d6f5e6;color:#146048}
+.news-card:nth-child(3) .tag{background:#ffedc5;color:#754613}
+.tag{background:#e5e0ff}
+.duo section{margin:0}
+.duo h2,#portfolio h2{font-size:28px}
+ul{padding-left:22px}
+li{margin:8px 0}
+li a{display:inline-block;padding:9px 0;min-height:44px}
+.resource-cols ul{display:grid;list-style:none;padding:0}
+.resource-cols li{margin:0;border-bottom:1px solid var(--line)}
+#resources h3{margin-top:28px}
+footer{padding:34px 5%;font-size:15px;background:var(--ink);color:white;text-align:center}
+footer a{color:white;display:inline-block;padding:12px}
+@media(hover:hover){
+.tab-btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+nav a:hover{color:var(--accent)}
+.opt:enabled:hover{border-color:var(--accent)}
+.btn:hover,.bar button:hover,#back:hover{background:#36278f;color:white}
+}
+@media(max-width:1140px){
+.bar{min-height:70px;gap:8px}
+nav{display:none;position:absolute;left:0;right:0;top:100%;background:white;padding:10px 5%;border-block:1px solid var(--line);margin:0;max-height:75dvh;overflow:auto}
+nav.open{display:block}
 
-.course-pres{background:linear-gradient(135deg,rgba(124,58,237,.06),rgba(236,72,153,.06));border-left:4px solid var(--g1);border-radius:10px;padding:14px 16px;margin:14px 0;}
-.course-pres h4{margin:0 0 8px;}
-.pres-en,.pres-ru{margin:6px 0;line-height:1.55;}
-.pres-ru{color:#555;}
-.quiz-block{background:#fff;border-left:4px solid var(--g2);border-radius:10px;padding:14px 16px;margin:14px 0;box-shadow:0 3px 10px rgba(60,40,120,.08);}
-.q{margin:12px 0;padding:10px 12px;border:1px solid #eee;border-radius:10px;}
-.q p{margin:4px 0;}
-.q-ru{color:#666;font-size:.9rem;}
-.opt{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 12px;border:1.5px solid #ddd;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;transition:.15s;font-family:inherit;}
-.opt:hover{border-color:var(--g1);}
-.opt.correct{background:#e7f8ec;border-color:#2e9e5b;color:#17653a;font-weight:700;}
-.opt.wrong{background:#fdeaea;border-color:#d33;color:#8b1a1a;}
-.opt:disabled{cursor:default;}
-.q-progress{font-weight:700;color:var(--g1);margin:8px 0;}
-.q-result{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-weight:600;}
-.tests-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px;}
-.test-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 3px 10px rgba(60,40,120,.1);text-align:center;}
-.test-card h3{font-size:1rem;margin:6px 0 12px;}
-.btn.small{padding:8px 18px;font-size:.9rem;}
+.bar #menu{display:grid}
+.catalog,.news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tests-grid,.duo{grid-template-columns:1fr}
+.duo{gap:32px}
+.hero{padding:32px 4%;grid-template-columns:55% 45%}
+.actions{gap:10px}
+.actions a{padding:12px 16px}
+}
+@media(max-width:740px){
+.hero{display:flex;flex-direction:column;padding:28px 20px 0;text-align:center;border-radius:22px;margin-top:14px}
+h1{margin:auto;font-size:clamp(32px,8.5vw,43px)}
+.hero p{margin:14px auto 18px;font-size:16px}
+.art{width:min(78%,265px);margin:14px 0 4px}
+.actions{justify-content:center;flex-wrap:wrap}
+.actions a{font-size:15px;padding:12px;min-height:46px}
+section{margin:36px 0;scroll-margin-top:86px}
+h2{margin-bottom:18px}
+.news-grid,.resource-cols ul{grid-template-columns:1fr}
+.tab-grid{display:block}
+.tab-photo img{max-height:290px;object-fit:cover}
+.tab-photo{margin-bottom:20px}
+.test-card h3{font-size:16px}
+.test-card button{padding:10px;font-size:14px}
+.brand{font-size:16px;gap:7px}
+.brand svg{width:34px}
+.brand small{font-size:11px}
+.bar button{width:44px}
+}
+@media(max-width:550px){
+.catalog{grid-template-columns:1fr;gap:12px}
+.tab-btn{display:grid;grid-template-columns:28% minmax(0,1fr);align-items:center;border-radius:15px;min-height:108px}
+.tab-btn img{height:100%;grid-row:1/3;aspect-ratio:auto;min-height:0}
+.tab-btn span{padding:12px 34px 3px 12px;align-self:end;font-size:13px}
+.tab-btn span::after{right:12px;font-size:18px}
+.tab-btn b{padding:0 12px 14px;font-size:16px;align-self:start}
+}
+@media(max-width:370px){
+.brand small{display:none}
+.hero{padding-inline:10px}
+.actions a{font-size:14px;padding-inline:9px}
+.test-card{display:block}
+.test-card button{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.tab-btn{transition:none}}
 </style>
 </head>
 <body id="home">
-<header>
-  <div class="brand">Kalinina Maria<span data-en="English teacher · ESP">Преподаватель английского · ESP</span></div>
-  <nav><a href="#home" data-en="Home">Главная</a><a href="#news" data-en="News">Новости</a><a href="#portfolio" data-en="Portfolio">Портфолио</a><a href="#esp" data-en="ESP Courses">ESP-курсы</a><a href="#tests" data-en="Tests">Тесты</a><a href="#materials" data-en="Study Materials">Учебные материалы</a><a href="#method" data-en="Method Toolbox">Методическая копилка</a><a href="#resources" data-en="Useful Resources">Полезные ресурсы</a></nav>
-  <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
-</header>
-
+<header><div class="wrap bar">
+<a href="#home" class="brand">
+<svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#5341cc"/><path fill="white" d="M8 11q6-1 12 3v18q-6-4-12-3zm26 0q-6-1-12 3v18q6-4 12-3z"/><path fill="#fadb61" d="M26 8h5v13l-2.5-2-2.5 2z"/></svg>
+<span><strong data-en="Maria Kalinina">Мария Калинина</strong><small data-en="English teacher">Преподаватель английского</small></span></a>
+<nav id="navigation">
+<a href="#esp" data-en="Courses">Курсы</a>
+<a href="#tests" data-en="Tests">Тесты</a>
+<a href="#news" data-en="News">Новости</a>
+<a href="#materials" data-en="Materials">Материалы</a>
+<a href="#resources" data-en="Resources">Ресурсы</a>
+<a href="#portfolio" data-en="About me">Обо мне</a>
+<a href="#method" data-en="For teachers">Для коллег</a>
+</nav>
+<button id="langBtn" onclick="toggleLang()">EN</button>
+<button class="mobile" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Меню / Menu"><svg width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main class="wrap">
 <div class="hero">
-  <h1 data-en="English for Specific Purposes">Английский для специальных целей — ESP</h1>
-  <p data-en="Professional English for students of every college major — from servers to kitchens. Practice the language you will actually use at work.">Профессиональный английский для студентов всех специальностей — от серверных до кухни. Практикуем язык, который вы реально будете использовать на работе.</p>
-  <p data-en="Hello! I am glad to see you on my site. Here you will find study materials, ESP courses for each college major and useful resources for professional English.">Здравствуйте! Рада видеть вас на моём сайте. Здесь вы найдёте учебные материалы, ESP-курсы по каждой специальности колледжа и полезные ресурсы для профессионального английского.</p>
-  <a class="btn" href="#materials" data-en="Go to materials">Перейти к материалам</a>
-  
+<div>
+<h1 data-en="English for your profession">Английский для профессии</h1>
+<p data-en="Explore professional vocabulary, read about your field and test your English.">Выберите специальность, изучите профессиональную лексику и проверьте себя в коротком тесте.</p>
+<div class="actions"><a class="btn" href="#esp" data-en="Choose a course">Выбрать курс</a><a class="btn ghost" href="#tests" data-en="Take a test">Пройти тест</a></div>
 </div>
-
-<section id="news">
-  <span class="section-label" data-en="News & announcements">Новости и объявления</span>
-  <h2 data-en="What's new">Что нового</h2>
-  <div class="news-grid"><div class="news-card "><span class="tag">Обучение</span>
-      <p data-en="Extra ESP classes for every college major: check the schedule with your teacher.">Дополнительные занятия ESP по специальностям колледжа: расписание уточняйте у преподавателя.</p></div><div class="news-card quiz"><span class="tag">Тест</span>
-      <p data-en="The final English test on the Urait platform is open.">Итоговый тест по английскому на платформе Урайт открыт для прохождения.</p><a class="btn small" href="https://urait.ru/quiz/run-final-test/51A10820-B459-436F-9E71-8B8E3939FE5E" target="_blank" rel="noopener" data-en="Перейти к тесту">Перейти к тесту</a></div><div class="news-card "><span class="tag">Материалы</span>
-      <p data-en="Study materials for all majors updated — see the Study Materials section.">Обновлены учебные материалы для всех специальностей — смотрите раздел «Учебные материалы».</p><a class="btn small" href="#materials" target="_blank" rel="noopener" data-en="View materials">Смотреть материалы</a></div></div>
-</section>
-
-<section id="portfolio">
-  <span class="section-label" data-en="Portfolio">Портфолио</span>
-  <h2 data-en="About the teacher">О преподавателе</h2>
-  <div class="portfolio-grid">
-
-    <div class="p-card"><h4 data-en="Experience">Опыт работы</h4><p>Преподаватель английского языка. Специализация — английский язык для специальных целей (ESP) в СПО.</p></div>
-
-  </div>
-</section>
-
-<section id="esp">
-  <span class="section-label" data-en="ESP courses">ESP-курсы</span>
-  <h2 data-en="English for college majors">Английский по специальностям колледжа</h2>
-  <p data-en="Choose your major and get a mini-presentation of the ESP course, key vocabulary and materials.">Выберите свою специальность — и получите мини-презентацию ESP-курса, ключевую лексику и материалы.</p>
-  <div style="margin-top:14px"><button class="tab-btn" data-target="tab0" data-en="Network & Systems Administration">Сетевое и системное администрирование</button><button class="tab-btn" data-target="tab1" data-en="Welding Technology">Сварочное производство</button><button class="tab-btn" data-target="tab2" data-en="Transport Logistics">Организация перевозок и управление на транспорте</button><button class="tab-btn" data-target="tab3" data-en="Automotive Service & Repair">Техобслуживание и ремонт автотранспортных средств</button><button class="tab-btn" data-target="tab4" data-en="Sewing Production Operator">Оператор оборудования швейного производства</button><button class="tab-btn" data-target="tab5" data-en="Wood Processing Technology">Технология переработки древесины</button><button class="tab-btn" data-target="tab6" data-en="Economics & Accounting">Экономика и бухгалтерский учёт</button><button class="tab-btn" data-target="tab7" data-en="Law Enforcement">Правоохранительная деятельность</button><button class="tab-btn" data-target="tab8" data-en="Cooking & Confectionery">Повар, кондитер</button><button class="tab-btn" data-target="tab9" data-en="Tourism & Hospitality">Туризм и гостеприимство</button><button class="tab-btn" data-target="tab10" data-en="Preschool Education">Дошкольное образование</button></div>
-  
-    <div class="tab-panel" id="tab0" data-tab>
+<svg class="art" viewBox="0 0 500 350" aria-hidden="true" fill="none" stroke="#262148" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<defs><pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" stroke="#d7d1ff" stroke-width="1.5"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#grid)" stroke="none"/>
+<g transform="translate(24 9) rotate(-8 211 215)">
+<path fill="#c6bdff" stroke="none" d="M40 143h348l25 135q-95-20-175 43-82-32-179 1z"/>
+<path fill="#5341cc" d="M31 124q89-23 180 19 75-36 167-15l19 159q-101-21-170 16-92-39-179-8z"/>
+<path fill="#ffefc6" d="M43 112q91-18 167 20 85-37 159-17l17 159q-87-15-160 20-91-37-168-13z"/>
+<path fill="#fffdf5" d="M48 98q92-16 162 34 83-47 153-32l16 159q-85-12-153 35-82-46-165-27z"/>
+<path d="M210 132l16 162"/>
+<path fill="#ff876e" d="M286 102q14-4 29-5l5 56-15-9-13 13z"/>
+<text x="88" y="188" font-family="Georgia,serif" font-size="78" font-weight="bold" fill="#5240c9" stroke="none">Aa</text>
+<path d="M87 204q51-6 97 12M89 224q47-5 80 7M245 172q46-20 99-17M247 193q45-20 99-17M249 215q44-19 76-17M251 236q42-18 90-18" stroke="#a9a0d4" stroke-width="5"/>
+</g>
+<g transform="rotate(8 308 65)"><path fill="#a2e8c5" d="M238 22h122a38 38 0 0 1 0 76h-61l-30 23 3-23h-34a38 38 0 0 1 0-76Z"/>
+<text x="299" y="74" text-anchor="middle" fill="#23203f" stroke="none" font-family="Georgia,serif" font-size="44" font-style="italic" font-weight="bold">Hello!</text></g>
+<g transform="translate(443 128) rotate(29)">
+<path fill="#ffdf62" d="M0 0h32v159l-16 39L0 159z"/><path fill="#ffeacd" d="M0 159l8-5 8 5 8-5 8 5-16 39z"/><path fill="#262148" d="M11 185h10l-5 13z"/><path d="M10 19v134" stroke="#fff9cd" stroke-width="5"/><path fill="#ff927d" d="M0 10V-6q0-9 10-9h12q10 0 10 9v16z"/><path fill="#fff" d="M0 10h32v12H0z"/></g>
+<path fill="#ffdd56" d="M79 40q3 26 26 28-23 4-26 30-4-26-26-30 22-2 26-28ZM451 246q2 17 18 20-16 3-18 20-2-17-18-20 16-3 18-20Z"/>
+<path d="M133 79l-9-17m28 12 3-19M415 74l18-15m-12 31 22-1"/>
+</svg>
+</div>
+<section id="esp"><h2 id="courses" data-en="Courses by profession">Курсы по специальностям</h2>
+<div class="catalog">
+<button class="tab-btn" data-target="tab0"><img src="course-01.jpg" alt="" loading="lazy"><span>09.02.06</span><b data-en="Network & Systems Administration">Сетевое и системное администрирование</b></button>
+<button class="tab-btn" data-target="tab1"><img src="course-02.jpg" alt="" loading="lazy"><span>15.01.05</span><b data-en="Welding Technology">Сварочное производство</b></button>
+<button class="tab-btn" data-target="tab2"><img src="course-03.jpg" alt="" loading="lazy"><span>23.02.01</span><b data-en="Transport Logistics">Организация перевозок и управление на транспорте</b></button>
+<button class="tab-btn" data-target="tab3"><img src="course-04.jpg" alt="" loading="lazy"><span>23.02.07</span><b data-en="Automotive Service & Repair">Техобслуживание и ремонт автотранспортных средств</b></button>
+<button class="tab-btn" data-target="tab4"><img src="course-05.jpg" alt="" loading="lazy"><span>29.01.34</span><b data-en="Sewing Production Operator">Оператор оборудования швейного производства</b></button>
+<button class="tab-btn" data-target="tab5"><img src="course-06.jpg" alt="" loading="lazy"><span>35.02.18 / 35.02.03</span><b data-en="Wood Processing Technology">Технология переработки древесины</b></button>
+<button class="tab-btn" data-target="tab6"><img src="course-07.jpg" alt="" loading="lazy"><span>38.02.01</span><b data-en="Economics & Accounting">Экономика и бухгалтерский учёт</b></button>
+<button class="tab-btn" data-target="tab7"><img src="course-08.jpg" alt="" loading="lazy"><span>40.02.02</span><b data-en="Law Enforcement">Правоохранительная деятельность</b></button>
+<button class="tab-btn" data-target="tab8"><img src="course-09.jpg" alt="" loading="lazy"><span>43.01.09</span><b data-en="Cooking & Confectionery">Повар, кондитер</b></button>
+<button class="tab-btn" data-target="tab9"><img src="course-10.jpg" alt="" loading="lazy"><span>43.02.16</span><b data-en="Tourism & Hospitality">Туризм и гостеприимство</b></button>
+<button class="tab-btn" data-target="tab10"><img src="course-11.jpg" alt="" loading="lazy"><span>44.02.01</span><b data-en="Preschool Education">Дошкольное образование</b></button>
+</div>
+<button id="back" class="btn" hidden data-en="All courses">Все курсы</button>
+<div class="tab-panel" id="tab0" data-tab>
       <div class="tab-grid">
         <div class="tab-photo"><img src="course-01.jpg" alt="Сетевое и системное администрирование" loading="lazy">
           <div class="chips"><span class="chip">server</span><span class="chip">deployment</span><span class="chip">uptime</span><span class="chip">firewall</span></div></div>
@@ -337,19 +427,23 @@ footer { background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3)); color:
       </div>
     </div>
 </section>
-
-
-
 <section id="tests">
   <span class="section-label" data-en="Final tests">Итоговые тесты</span>
-  <h2 data-en="Test yourself in each specialty">Проверьте себя по каждой специальности</h2>
+  <h2 data-en="Test yourself in each specialty">Тесты по специальностям</h2>
   <p data-en="Five questions per specialty with instant feedback. You can retake the test any number of times.">Пять вопросов по каждой специальности с мгновенной проверкой. Тест можно пересдавать сколько угодно раз.</p>
   <div class="tests-grid">
 <div class="test-card"><p class="code">09.02.06</p><h3 data-en="Network & Systems Administration">Сетевое и системное администрирование</h3><button class="btn small" onclick="openQuiz('tab0')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">15.01.05</p><h3 data-en="Welding Production">Сварочное производство</h3><button class="btn small" onclick="openQuiz('tab1')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">23.02.01</p><h3 data-en="Transport & Logistics">Организация перевозок и управление на транспорте</h3><button class="btn small" onclick="openQuiz('tab2')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">23.02.07</p><h3 data-en="Vehicle Maintenance & Repair">Техобслуживание и ремонт автотранспортных средств</h3><button class="btn small" onclick="openQuiz('tab3')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">29.01.34</p><h3 data-en="Sewing Equipment Operator">Оператор оборудования швейного производства</h3><button class="btn small" onclick="openQuiz('tab4')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">35.02.18 / 35.02.03</p><h3 data-en="Wood Processing Technology">Технология переработки древесины</h3><button class="btn small" onclick="openQuiz('tab5')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">38.02.01</p><h3 data-en="Economics & Accounting">Экономика и бухгалтерский учёт</h3><button class="btn small" onclick="openQuiz('tab6')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">40.02.02</p><h3 data-en="Law Enforcement">Правоохранительная деятельность</h3><button class="btn small" onclick="openQuiz('tab7')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">43.01.09</p><h3 data-en="Cooking & Confectionery">Повар, кондитер</h3><button class="btn small" onclick="openQuiz('tab8')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">43.02.16</p><h3 data-en="Tourism & Hospitality">Туризм и гостеприимство</h3><button class="btn small" onclick="openQuiz('tab9')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">44.02.01</p><h3 data-en="Preschool Education">Дошкольное образование</h3><button class="btn small" onclick="openQuiz('tab10')" data-en="Take the test">Пройти тест</button></div>
   </div>
 </section>
-
-<section id="materials">
+<section id="news">
+  <span class="section-label" data-en="News & announcements">Новости и объявления</span>
+  <h2 data-en="What's new">Что нового</h2>
+  <div class="news-grid"><div class="news-card "><span class="tag">Обучение</span>
+      <p data-en="Extra ESP classes for every college major: check the schedule with your teacher.">Дополнительные занятия ESP по специальностям колледжа: расписание уточняйте у преподавателя.</p></div><div class="news-card quiz"><span class="tag">Тест</span>
+      <p data-en="The final English test on the Urait platform is open.">Итоговый тест по английскому на платформе Урайт открыт для прохождения.</p><a class="btn small" href="https://urait.ru/quiz/run-final-test/51A10820-B459-436F-9E71-8B8E3939FE5E" target="_blank" rel="noopener" data-en="Take the test">Перейти к тесту</a></div><div class="news-card "><span class="tag">Материалы</span>
+      <p data-en="Study materials for all majors updated — see the Study Materials section.">Обновлены учебные материалы для всех специальностей — смотрите раздел «Учебные материалы».</p><a class="btn small" href="#materials" rel="noopener" data-en="View materials">Смотреть материалы</a></div></div>
+</section>
+<div class="duo"><section id="materials">
   <span class="section-label" data-en="Study materials">Учебные материалы</span>
   <h2 data-en="Study materials for students">Учебные материалы для студентов</h2>
   <ul>
@@ -360,7 +454,6 @@ footer { background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3)); color:
   </ul>
   
 </section>
-
 <section id="method">
   <span class="section-label" data-en="Method toolbox">Методическая копилка</span>
   <h2 data-en="For fellow teachers">Для коллег-преподавателей</h2>
@@ -370,10 +463,7 @@ footer { background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3)); color:
     <li><span data-en="Assessment sheets and rubrics">Оценочные листы и критерии</span></li>
   </ul>
 </section>
-
-
-
-<section id="resources">
+</div><section id="resources">
   <span class="section-label" data-en="Useful resources">Полезные ресурсы</span>
   <h2 data-en="Resources and libraries">Ресурсы и библиотеки</h2>
   <h3 data-en="Study libraries">Библиотеки учебной литературы</h3>
@@ -385,52 +475,85 @@ footer { background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3)); color:
     <li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ</a> — <span data-en="Russian e-school: lessons and courses">российская электронная школа: уроки и курсы</span></li>
   </ul>
 </section>
+<section id="portfolio">
+  <span class="section-label" data-en="Portfolio">Портфолио</span>
+  <h2 data-en="About the teacher">О преподавателе</h2>
+  <div class="portfolio-grid">
 
+    <div class="p-card"><p data-en="Welcome! Here you can find courses, tests and learning resources for your profession.">Здравствуйте! Рада видеть вас на моём сайте. Здесь вы найдёте курсы, тесты и учебные материалы по своей специальности.</p><h4 data-en="Experience">Опыт работы</h4><p data-en="I teach English for Specific Purposes (ESP) to vocational college students.">Преподаватель английского языка. Специализация — английский язык для специальных целей (ESP) в СПО.</p></div>
 
-
-<footer>
-  <b>Kalinina Maria</b> · <span data-en="English for Specific Purposes">Английский для специальных целей</span><br>
-
-  <span data-en="Photos: from the teacher&#39;s archive">Фото: из архива преподавателя</span>
-</footer>
-
+  </div>
+</section>
+</main>
+<footer><b data-en="Maria Kalinina">Мария Калинина</b> · <a href="#method" data-en="For teachers">Для коллег</a> · <a href="#home" data-en="Back to top">Наверх</a></footer>
 <script>
-function toggleLang() {
-  var btn = document.getElementById('langBtn');
-  var toEn = btn.textContent === 'EN';
-  document.documentElement.lang = toEn ? 'en' : 'ru';
-  document.querySelectorAll('[data-en]').forEach(function(el) {
-    var r = el.getAttribute('data-ru'), e = el.getAttribute('data-en');
-    if (toEn) { el.setAttribute('data-ru', el.textContent.trim()); el.textContent = e; }
-    else if (r) { el.textContent = r; }
-  });
-  document.querySelectorAll('[data-ph]').forEach(function(el) {
-    var r = el.getAttribute('data-ph'), e = el.getAttribute('data-ph-en');
-    if (toEn) { el.setAttribute('data-ph', el.getAttribute('placeholder')); el.setAttribute('placeholder', e); }
-    else { el.setAttribute('placeholder', r); }
-  });
-  btn.textContent = toEn ? 'RU' : 'EN';
-  document.querySelectorAll('[data-target]').forEach(function(b) { b.textContent = toEn ? b.getAttribute('data-en') : b.getAttribute('data-ru') || b.textContent; });
+const menu = document.getElementById('menu');
+const nav = document.getElementById('navigation');
+const back = document.getElementById('back');
+const catalog = document.querySelector('.catalog');
+const heading = document.getElementById('courses');
+let previousCourse;
+
+/** Открыть или закрыть меню разделов. */
+function showMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
 }
-document.querySelectorAll('[data-target]').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    document.querySelectorAll('[data-target]').forEach(function(b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-    document.querySelectorAll('[data-tab]').forEach(function(p) { p.classList.remove('active'); });
-    var id = btn.getAttribute('data-target');
-    document.getElementById(id).classList.add('active');
-    if (!document.getElementById('quiz-' + id).firstChild) renderQuiz(id);
-  });
+menu.onclick = () => showMenu(!nav.classList.contains('open'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    showMenu(false);
+    menu.focus();
+  }
 });
 
-</script>
+/** Показать список специальностей. */
+function showCourses() {
+  document.querySelector('.tab-panel.active')?.classList.remove('active');
+  back.hidden = true;
+  catalog.hidden = heading.hidden = false;
+}
+document.querySelectorAll('a[href="#esp"], a[href="#home"]').forEach(a => a.onclick = showCourses);
+back.onclick = () => {
+  showCourses();
+  previousCourse.focus({preventScroll:true});
+  previousCourse.scrollIntoView({block:'center'});
+};
 
-<script>
+/** Открыть материалы выбранного курса. */
+function selectCourse(button) {
+  previousCourse = button;
+  showCourses();
+  catalog.hidden = heading.hidden = true;
+  back.hidden = false;
+  const id = button.dataset.target;
+  const panel = document.getElementById(id);
+  panel.classList.add('active');
+  if (!document.getElementById('quiz-' + id).firstChild) renderQuiz(id);
+  back.focus({preventScroll:true});
+  document.getElementById('esp').scrollIntoView();
+}
+catalog.querySelectorAll('button').forEach(button => button.onclick = () => selectCourse(button));
+
+/** Переключить язык интерфейса. */
+function toggleLang() {
+  const en = document.documentElement.lang === 'ru';
+  document.documentElement.lang = en ? 'en' : 'ru';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (en) el.dataset.ru = el.textContent;
+    el.textContent = en ? el.dataset.en : el.dataset.ru;
+  });
+  document.getElementById('langBtn').textContent = en ? 'RU' : 'EN';
+}
 var QUIZZES = {"tab0": [["A period when a server works without interruption is called ___.", "Период бесперебойной работы сервера называется ___", ["uptime", "downtime", "upload"], 0], ["A system that blocks unauthorized access to a network is a ___.", "Система, блокирующая несанкционированный доступ к сети — это ___", ["screensaver", "firewall", "password field"], 1], ["To copy files to a server means to ___ them.", "Скопировать файлы на сервер — значит ___ их", ["delete", "compress", "upload"], 2], ["A step-by-step guide for users is called a ___.", "Пошаговое руководство для пользователей — это ___", ["manual", "monitor", "mailbox"], 0], ["«Please reboot the server» means…", "«Please reboot the server» означает…", ["включите свет", "перезагрузите сервер", "удалите файлы"], 1]], "tab1": [["The metal rod used for arc welding is called an ___.", "Металлический стержень для дуговой сварки называется ___", ["electrode", "eraser", "engine"], 0], ["The line where two metal pieces are joined is a weld ___.", "Линия соединения двух металлических деталей — это сварной ___", ["season", "scheme", "seam"], 2], ["Protective gear for the eyes and face is a welding ___.", "Защита для глаз и лица — это сварочный ___", ["hammer", "helmet", "hamper"], 1], ["Rust and dirt must be ___ from the metal before welding.", "Ржавчину и грязь нужно ___ с металла перед сваркой", ["returned", "removed", "renewed"], 1], ["«Check the weld for defects» means…", "«Check the weld for defects» означает…", ["проверьте шов на дефекты", "покрасьте шов", "отрежьте шов"], 0]], "tab2": [["A document listing goods being transported is a ___.", "Документ со списком перевозимого груза — это ___", ["wallet", "waybill", "workbook"], 1], ["The items being shipped are called a ___.", "Отправляемые товары называются ___", ["consulate", "council", "consignment"], 2], ["The planned path of a journey is the ___.", "Запланированный путь следования — это ___", ["route", "roof", "routine"], 0], ["To send off goods is to ___ them.", "Отправить груз — значит ___ его", ["dispute", "dismiss", "dispatch"], 2], ["«The consignment arrived on time» means…", "«The consignment arrived on time» означает…", ["товар утерян", "партия товара прибыла вовремя", "товар задержан на неделю"], 1]], "tab3": [["Finding out what is wrong with a car is called ___.", "Выявление неисправностей автомобиля — это ___", ["decoration", "diagnostics", "delivery"], 1], ["The part that converts fuel into motion is the ___.", "Часть, превращающая топливо в движение, — это ___", ["engine", "envelope", "encoder"], 0], ["A wrench for tightening bolts to exact tightness is a ___ wrench.", "Ключ для затяжки болтов с точным усилием — это ___ ключ", ["ticket", "turbo", "torque"], 2], ["A set of tools for a specific job is a service ___.", "Набор инструментов для конкретной работы — это сервисный ___", ["kit", "key", "kind"], 0], ["«The engine runs smoothly» means…", "«The engine runs smoothly» означает…", ["двигатель сломан", "двигатель работает ровно", "двигатель нужно заменить"], 1]], "tab4": [["A line of stitches joining fabric is a ___.", "Строчка, соединяющая ткань, — это ___", ["seat", "seam", "seal"], 1], ["Cloth for making clothes is called ___.", "Ткань для изготовления одежды называется ___", ["fabric", "furniture", "fuel"], 0], ["A paper template for cutting clothes is a ___.", "Бумажный шаблон для раскроя одежды — это ___", ["parcel", "pallet", "pattern"], 2], ["Checking finished items is quality ___.", "Проверка готовых изделий — это контроль ___", ["college", "control", "comment"], 1], ["«The seam is crooked» means…", "«The seam is crooked» означает…", ["шов прочный", "шов прошёл контроль", "шов неровный"], 2]], "tab5": [["Raw wood from logs is called ___.", "Необработанная древесина из брёвен называется ___", ["tile", "timber", "tin"], 1], ["A factory where logs are cut into boards is a ___.", "Завод, где брёвна распиливают на доски, — это ___", ["showroom", "sandpit", "sawmill"], 2], ["Wood cut into flat pieces is called ___.", "Древесина, распиленная на плоские куски, называется ___", ["board", "bolt", "bottle"], 0], ["The amount of water in wood is its ___ content.", "Количество воды в древесине — это её ___ содержание", ["moisture", "motion", "mountain"], 0], ["«Season the boards before use» means…", "«Season the boards before use» означает…", ["посолите доски", "просушите доски перед использованием", "покрасьте доски"], 1]], "tab6": [["A document requesting payment is an ___.", "Документ с требованием оплаты — это ___", ["invoice", "insurance", "insight"], 0], ["A report of assets and liabilities is the balance ___.", "Отчёт об активах и обязательствах — это бухгалтерский ___", ["shift", "sheet", "shop"], 1], ["Things a company owns are its ___.", "Имущество компании — это её ___", ["ancestors", "assistants", "assets"], 2], ["Money a business earns is ___.", "Заработанные компанией деньги — это ___", ["process", "profit", "promise"], 1], ["«Assets equal liabilities» means…", "«Assets equal liabilities» означает…", ["активы равны обязательствам", "активы утеряны", "активы выросли вдвое"], 0]], "tab7": [["The body of rules society follows is the ___.", "Свод правил, по которым живёт общество, — это ___", ["law", "lawn", "lab"], 0], ["Proof used in court is called ___.", "Доказательства, используемые в суде, называются ___", ["elevator", "evidence", "elegance"], 1], ["A document allowing search or arrest is a ___.", "Документ, дающий право на обыск или арест, — это ___", ["wardrobe", "warranty", "warrant"], 2], ["A written official report is a ___.", "Письменный официальный рапорт — это ___", ["statement", "station", "statue"], 0], ["«File a report with the duty officer» means…", "«File a report with the duty officer» означает…", ["спрячьте рапорт", "подайте рапорт дежурному офицеру", "уничтожьте рапорт"], 1]], "tab8": [["A set of instructions for cooking is a ___.", "Набор инструкций для приготовления блюда — это ___", ["receipt", "recipe", "record"], 1], ["To work dough with hands is to ___ it.", "Разминать тесто руками — значит ___ его", ["knit", "know", "knead"], 2], ["Thinly sliced leafy greens are called ___.", "Тонко нарезанные листовые овощи называются ___", ["chiffonade", "chiffon", "chiffonier"], 0], ["Preparing and arranging ingredients before cooking is ___ en place.", "Подготовка и раскладка ингредиентов до готовки — это ___ en place", ["maze", "miss", "mise"], 2], ["«Knead the dough for five minutes» means…", "«Knead the dough for five minutes» означает…", ["кипятите тесто пять минут", "вымешивайте тесто пять минут", "заморозьте тесто"], 1]], "tab9": [["Arriving and registering at a hotel is ___.", "Прибытие и регистрация в отеле — это ___", ["check-up", "check-out", "check-in"], 2], ["A reservation of a room is a ___.", "Бронирование номера — это ___", ["booking", "blessing", "bucket"], 0], ["A hotel employee helping guests is a ___.", "Сотрудник отеля, помогающий гостям, — это ___", ["carpenter", "concierge", "conductor"], 1], ["A detailed travel plan is an ___.", "Подробный план путешествия — это ___", ["ingredient", "identity", "itinerary"], 2], ["«How may I assist you?» means…", "«How may I assist you?» означает…", ["где выход?", "чем я могу вам помочь?", "ваш паспорт, пожалуйста"], 1]], "tab10": [["Short children's songs with rhymes are ___.", "Короткие детские песни с рифмами — это ___", ["nursery rhymes", "nursery schools", "nurse calls"], 0], ["Activities with scissors, glue and paper are ___.", "Занятия с ножницами, клеем и бумагой — это ___", ["crashes", "crafts", "crates"], 1], ["The daily group meeting called «___ time» brings children together.", "Ежедневный сбор группы называется «___ time»", ["circus", "circular", "circle"], 2], ["Activities children play following rules are ___.", "Занятия детей по правилам называются ___", ["games", "gears", "gifts"], 0], ["«Let's sit in a circle for story time» means…", "«Let's sit in a circle for story time» означает…", ["сядем в круг на время сказки", "разойдитесь по домам", "выйдем из круга"], 0]]};
+/** Показать вопросы теста. */
 function renderQuiz(tabId) {
   var data = QUIZZES[tabId]; if (!data) return;
   var area = document.getElementById('quiz-' + tabId); if (!area) return;
-  var html = '<div class="q-progress" data-en="Question 1 of 5">Вопрос 1 из 5</div>';
+  var html = '<div class="q-progress" role="status">0 / ' + data.length + '</div>';
   data.forEach(function(item, qi) {
     html += '<div class="q" data-done="0"><p><b>' + (qi + 1) + '. ' + item[0] + '</b></p><p class="q-ru">' + item[1] + '</p>';
     item[2].forEach(function(opt, oi) {
@@ -438,9 +561,15 @@ function renderQuiz(tabId) {
     });
     html += '</div>';
   });
-  html += '<div class="q-result" style="display:none"></div>';
-  html += '<button type="button" class="btn small quiz-restart" onclick="renderQuiz(\'' + tabId + '\')" data-en="Try again">Пройти ещё раз</button>';
+  html += '<div class="q-result" role="status" style="display:none"></div>';
+  html += '<button type="button" class="btn small quiz-restart" onclick="renderQuiz(\'' + tabId + '\')" data-en="Try again" data-ru="Пройти ещё раз">Пройти ещё раз</button>';
+  const restarting = area.hasChildNodes();
   area.innerHTML = html;
+  if (restarting) {
+    area.querySelector('.opt').focus({preventScroll:true});
+    area.parentElement.scrollIntoView();
+  }
+  if (document.documentElement.lang === 'en') area.querySelector('.quiz-restart').textContent = 'Try again';
   var answered = 0, correct = 0, total = data.length;
   var progress = area.querySelector('.q-progress'), result = area.querySelector('.q-result');
   area.querySelectorAll('.q').forEach(function(qEl) {
@@ -457,7 +586,7 @@ function renderQuiz(tabId) {
         }
         opts.forEach(function(o) { o.disabled = true; });
         answered++;
-        progress.textContent = 'Вопрос ' + answered + ' из ' + total;
+        progress.textContent = answered + ' / ' + total;
         if (answered === total) {
           var msg;
           if (correct === total) msg = 'Отличный результат! Excellent!';
@@ -470,14 +599,15 @@ function renderQuiz(tabId) {
     });
   });
 }
+
+/** Перейти к первому вопросу выбранного теста. */
 function openQuiz(tabId) {
-  var btn = document.querySelector('.tab-btn[data-target="' + tabId + '"]');
-  if (btn) btn.click();
-  renderQuiz(tabId);
-  var block = document.getElementById('quiz-' + tabId);
-  if (block) setTimeout(function() { block.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+  selectCourse(catalog.querySelector('[data-target="' + tabId + '"]'));
+  const block = document.getElementById('quiz-' + tabId).parentElement;
+  block.tabIndex = -1;
+  block.focus({preventScroll:true});
+  block.scrollIntoView();
 }
-document.querySelector('[data-target]').click();
 </script>
 </body>
 </html>
