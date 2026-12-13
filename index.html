@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalinina Maria — Английский для специальных целей (ESP)</title>
+<style>
+:root { --g1:#7c3aed; --g2:#ec4899; --g3:#f59e0b; --ink:#1e1b2e; --soft:#f7f5ff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+header { position:sticky; top:0; z-index:50; background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.brand { font-weight:700; font-size:1rem; }
+.brand span { display:block; font-weight:400; font-size:.72rem; opacity:.85; }
+nav { display:flex; gap:14px; flex-wrap:wrap; margin-left:auto; }
+nav a { color:#fff; text-decoration:none; font-size:.9rem; opacity:.92; }
+nav a:hover { opacity:1; text-decoration:underline; }
+.lang-btn { background:rgba(255,255,255,.2); border:2px solid #fff; color:#fff; border-radius:20px; padding:4px 14px; cursor:pointer; font-weight:700; }
+.hero { background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3)); color:#fff; padding:64px 24px; text-align:center; }
+.hero h1 { font-size:2.1rem; max-width:820px; margin:0 auto 14px; }
+.hero p { max-width:720px; margin:0 auto 24px; font-size:1.05rem; }
+.btn { display:inline-block; background:#fff; color:var(--g2); font-weight:700; padding:12px 26px; border-radius:30px; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.18); transition:.2s; margin:4px; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.25); }
+.btn.small { padding:8px 18px; font-size:.85rem; }
+.btn.ghost { background:rgba(255,255,255,.14); color:#fff; border:2px solid #fff; }
+section { padding:52px 22px; max-width:1150px; margin:0 auto; }
+section:nth-of-type(even) { background:var(--soft); }
+h2 { font-size:1.7rem; margin-bottom:8px; background:linear-gradient(90deg,var(--g1),var(--g2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.section-label { text-transform:uppercase; letter-spacing:2px; font-size:.72rem; color:var(--g2); font-weight:700; }
+.news-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-top:22px; }
+.news-card { background:#fff; border-radius:14px; padding:18px; box-shadow:0 3px 12px rgba(60,40,120,.10); }
+.news-card .tag { display:inline-block; background:linear-gradient(90deg,var(--g2),var(--g3)); color:#fff; font-size:.7rem; font-weight:700; padding:3px 10px; border-radius:10px; margin-bottom:8px; }
+.news-card.warn { border-left:5px solid #ef4444; }
+.news-card.quiz { border-left:5px solid var(--g3); }
+.portfolio-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:22px; }
+.p-card { background:#fff; border-radius:14px; padding:20px; box-shadow:0 3px 12px rgba(60,40,120,.10); border-top:4px solid var(--g3); }
+.p-card h4 { color:var(--g1); margin-bottom:8px; }
+.tab-btn { background:#fff; border:2px solid var(--g1); color:var(--g1); border-radius:22px; padding:8px 16px; margin:4px 6px 4px 0; cursor:pointer; font-weight:600; font-size:.85rem; transition:.2s; }
+.tab-btn.active, .tab-btn:hover { background:linear-gradient(90deg,var(--g1),var(--g2)); color:#fff; }
+.tab-panel { display:none; margin-top:18px; animation:fade .3s; }
+.tab-panel.active { display:block; }
+@keyframes fade { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+.tab-grid { display:grid; grid-template-columns:minmax(280px,420px) 1fr; gap:24px; align-items:start; }
+.tab-photo { position:relative; }
+.tab-photo img { width:100%; border-radius:16px; box-shadow:0 6px 20px rgba(60,40,120,.18); display:block; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; padding:10px 6px; }
+.chip { background:linear-gradient(90deg,var(--g1),var(--g2)); color:#fff; border-radius:12px; padding:3px 12px; font-size:.75rem; font-weight:600; }
+.tab-body .code { color:var(--g2); font-weight:700; font-size:.8rem; letter-spacing:1px; }
+.mini { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 3px 10px rgba(60,40,120,.08); margin:12px 0; }
+.tab-body h4 { margin:14px 0 6px; color:var(--g1); }
+.tab-body ul, section ul { margin:6px 0 12px 20px; }
+a { color:var(--g2); }
+.resource-cols ul { columns:2; }
+form { display:grid; gap:10px; max-width:480px; }
+input, textarea { padding:10px 12px; border:1.5px solid #d7d2ee; border-radius:10px; font:inherit; }
+footer { background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3)); color:#fff; text-align:center; padding:26px 18px; font-size:.85rem; }
+@media (max-width:760px) { .tab-grid { grid-template-columns:1fr; } nav { margin-left:0; } }
+
+.course-pres{background:linear-gradient(135deg,rgba(124,58,237,.06),rgba(236,72,153,.06));border-left:4px solid var(--g1);border-radius:10px;padding:14px 16px;margin:14px 0;}
+.course-pres h4{margin:0 0 8px;}
+.pres-en,.pres-ru{margin:6px 0;line-height:1.55;}
+.pres-ru{color:#555;}
+.quiz-block{background:#fff;border-left:4px solid var(--g2);border-radius:10px;padding:14px 16px;margin:14px 0;box-shadow:0 3px 10px rgba(60,40,120,.08);}
+.q{margin:12px 0;padding:10px 12px;border:1px solid #eee;border-radius:10px;}
+.q p{margin:4px 0;}
+.q-ru{color:#666;font-size:.9rem;}
+.opt{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 12px;border:1.5px solid #ddd;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;transition:.15s;font-family:inherit;}
+.opt:hover{border-color:var(--g1);}
+.opt.correct{background:#e7f8ec;border-color:#2e9e5b;color:#17653a;font-weight:700;}
+.opt.wrong{background:#fdeaea;border-color:#d33;color:#8b1a1a;}
+.opt:disabled{cursor:default;}
+.q-progress{font-weight:700;color:var(--g1);margin:8px 0;}
+.q-result{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-weight:600;}
+.tests-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px;}
+.test-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 3px 10px rgba(60,40,120,.1);text-align:center;}
+.test-card h3{font-size:1rem;margin:6px 0 12px;}
+.btn.small{padding:8px 18px;font-size:.9rem;}
+</style>
+</head>
+<body id="home">
+<header>
+  <div class="brand">Kalinina Maria<span data-en="English teacher · ESP">Преподаватель английского · ESP</span></div>
+  <nav><a href="#home" data-en="Home">Главная</a><a href="#news" data-en="News">Новости</a><a href="#portfolio" data-en="Portfolio">Портфолио</a><a href="#esp" data-en="ESP Courses">ESP-курсы</a><a href="#tests" data-en="Tests">Тесты</a><a href="#materials" data-en="Study Materials">Учебные материалы</a><a href="#method" data-en="Method Toolbox">Методическая копилка</a><a href="#resources" data-en="Useful Resources">Полезные ресурсы</a></nav>
+  <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+</header>
+
+<div class="hero">
+  <h1 data-en="English for Specific Purposes">Английский для специальных целей — ESP</h1>
+  <p data-en="Professional English for students of every college major — from servers to kitchens. Practice the language you will actually use at work.">Профессиональный английский для студентов всех специальностей — от серверных до кухни. Практикуем язык, который вы реально будете использовать на работе.</p>
+  <p data-en="Hello! I am glad to see you on my site. Here you will find study materials, ESP courses for each college major and useful resources for professional English.">Здравствуйте! Рада видеть вас на моём сайте. Здесь вы найдёте учебные материалы, ESP-курсы по каждой специальности колледжа и полезные ресурсы для профессионального английского.</p>
+  <a class="btn" href="#materials" data-en="Go to materials">Перейти к материалам</a>
+  
+</div>
+
+<section id="news">
+  <span class="section-label" data-en="News & announcements">Новости и объявления</span>
+  <h2 data-en="What's new">Что нового</h2>
+  <div class="news-grid"><div class="news-card "><span class="tag">Обучение</span>
+      <p data-en="Extra ESP classes for every college major: check the schedule with your teacher.">Дополнительные занятия ESP по специальностям колледжа: расписание уточняйте у преподавателя.</p></div><div class="news-card quiz"><span class="tag">Тест</span>
+      <p data-en="The final English test on the Urait platform is open.">Итоговый тест по английскому на платформе Урайт открыт для прохождения.</p><a class="btn small" href="https://urait.ru/quiz/run-final-test/51A10820-B459-436F-9E71-8B8E3939FE5E" target="_blank" rel="noopener" data-en="Перейти к тесту">Перейти к тесту</a></div><div class="news-card "><span class="tag">Материалы</span>
+      <p data-en="Study materials for all majors updated — see the Study Materials section.">Обновлены учебные материалы для всех специальностей — смотрите раздел «Учебные материалы».</p><a class="btn small" href="#materials" target="_blank" rel="noopener" data-en="View materials">Смотреть материалы</a></div></div>
+</section>
+
+<section id="portfolio">
+  <span class="section-label" data-en="Portfolio">Портфолио</span>
+  <h2 data-en="About the teacher">О преподавателе</h2>
+  <div class="portfolio-grid">
+
+    <div class="p-card"><h4 data-en="Experience">Опыт работы</h4><p>Преподаватель английского языка. Специализация — английский язык для специальных целей (ESP) в СПО.</p></div>
+
+  </div>
+</section>
+
+<section id="esp">
+  <span class="section-label" data-en="ESP courses">ESP-курсы</span>
+  <h2 data-en="English for college majors">Английский по специальностям колледжа</h2>
+  <p data-en="Choose your major and get a mini-presentation of the ESP course, key vocabulary and materials.">Выберите свою специальность — и получите мини-презентацию ESP-курса, ключевую лексику и материалы.</p>
+  <div style="margin-top:14px"><button class="tab-btn" data-target="tab0" data-en="Network & Systems Administration">Сетевое и системное администрирование</button><button class="tab-btn" data-target="tab1" data-en="Welding Technology">Сварочное производство</button><button class="tab-btn" data-target="tab2" data-en="Transport Logistics">Организация перевозок и управление на транспорте</button><button class="tab-btn" data-target="tab3" data-en="Automotive Service & Repair">Техобслуживание и ремонт автотранспортных средств</button><button class="tab-btn" data-target="tab4" data-en="Sewing Production Operator">Оператор оборудования швейного производства</button><button class="tab-btn" data-target="tab5" data-en="Wood Processing Technology">Технология переработки древесины</button><button class="tab-btn" data-target="tab6" data-en="Economics & Accounting">Экономика и бухгалтерский учёт</button><button class="tab-btn" data-target="tab7" data-en="Law Enforcement">Правоохранительная деятельность</button><button class="tab-btn" data-target="tab8" data-en="Cooking & Confectionery">Повар, кондитер</button><button class="tab-btn" data-target="tab9" data-en="Tourism & Hospitality">Туризм и гостеприимство</button><button class="tab-btn" data-target="tab10" data-en="Preschool Education">Дошкольное образование</button></div>
+  
+    <div class="tab-panel" id="tab0" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-01.jpg" alt="Сетевое и системное администрирование" loading="lazy">
+          <div class="chips"><span class="chip">server</span><span class="chip">deployment</span><span class="chip">uptime</span><span class="chip">firewall</span></div></div>
+        <div class="tab-body">
+          <p class="code">09.02.06</p>
+          <h3 data-en="Network & Systems Administration">Сетевое и системное администрирование</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Teach students to work confidently with servers, networks and user support in English.</p>
+            <p><b>Focus:</b> Network vocabulary, technical documentation, help-desk dialogues, writing tickets and instructions.</p>
+            <p><b>Result:</b> Students can read manuals, describe problems and give instructions in professional English.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course helps students master the English of server rooms and IT support. We learn to name hardware, software and network parts, read technical documentation and describe problems clearly. In class we practise help-desk dialogues and write real tickets and step-by-step instructions. By the end, students can support users and explain IT solutions in confident professional English.</p><p class="pres-ru"><b>RU.</b> Этот курс помогает освоить английский серверных и IT-поддержки. Мы учимся называть оборудование, программы и сетевые устройства, читать техническую документацию и ясно описывать проблемы. На занятиях отрабатываем диалоги техподдержки и пишем настоящие заявки и пошаговые инструкции. В итоге студенты консультируют пользователей и объясняют IT-решения на уверенном профессиональном английском.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab0"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: сети и серверы</li><li>Диалоги техподдержки (help-desk)</li><li>Задание: читаем логи и мануалы</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — ИТ-курсы</a></li><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ — английский</a></li><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab1" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-02.jpg" alt="Сварочное производство" loading="lazy">
+          <div class="chips"><span class="chip">welding</span><span class="chip">electrode</span><span class="chip">weld seam</span><span class="chip">safety</span></div></div>
+        <div class="tab-body">
+          <p class="code">15.01.05</p>
+          <h3 data-en="Welding Technology">Сварочное производство</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Master the English of the welding shop: safety, equipment and quality control.</p>
+            <p><b>Focus:</b> Workshop vocabulary, safety instructions, reading standards and work orders.</p>
+            <p><b>Result:</b> Students follow English instructions and talk about welding processes confidently.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course opens the English of the welding shop: equipment, materials and safety. We study the names of tools and weld types, read work orders and safety instructions, and describe weld quality. Every lesson is built around real workshop situations, from briefing to final inspection. Graduates can follow English instructions and talk about welding processes without hesitation.</p><p class="pres-ru"><b>RU.</b> Этот курс открывает английский сварочного цеха: оборудование, материалы и безопасность. Изучаем названия инструментов и видов швов, читаем наряды и инструкции по безопасности, описываем качество сварки. Каждый урок построен на реальных ситуациях производства — от инструктажа до приёмки работы. Выпускники понимают английские инструкции и уверенно говорят о сварочных процессах.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab1"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: сварка и металлы</li><li>Инструкции по безопасности на англ.</li><li>Задание: расшифровка технического заказа</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://www.aws.org/" target="_blank" rel="noopener">American Welding Society</a></li><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — английский для технарей</a></li><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab2" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-03.jpg" alt="Организация перевозок и управление на транспорте" loading="lazy">
+          <div class="chips"><span class="chip">waybill</span><span class="chip">consignment</span><span class="chip">route</span><span class="chip">dispatch</span></div></div>
+        <div class="tab-body">
+          <p class="code">23.02.01</p>
+          <h3 data-en="Transport Logistics">Организация перевозок и управление на транспорте</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Train future logistics specialists to handle transport documents and conversations in English.</p>
+            <p><b>Focus:</b> Logistics vocabulary, waybills and invoices, phone dialogues with drivers and clients.</p>
+            <p><b>Result:</b> Students fill in documents and manage shipments using professional English.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course trains future logistics specialists to work with transport documents in English. We master waybills, invoices and shipping terms, and practise phone dialogues with drivers and clients. Case studies follow one shipment from dispatch to delivery. Students learn to fill in documents and manage cargo movement in clear professional English.</p><p class="pres-ru"><b>RU.</b> Этот курс готовит будущих логистов к работе с транспортными документами на английском. Осваиваем накладные, инвойсы и термины перевозки, тренируем телефонные диалоги с водителями и клиентами. Кейсы ведут одну поставку от отправки до доставки. Студенты учатся заполнять документы и управлять грузопотоком на ясном профессиональном английском.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab2"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: логистика и перевозки</li><li>Тренировка телефонных диалогов</li><li>Задание: заполняем накладные</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — английский</a></li><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ — английский</a></li><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab3" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-04.jpg" alt="Техобслуживание и ремонт автотранспортных средств" loading="lazy">
+          <div class="chips"><span class="chip">diagnostics</span><span class="chip">engine</span><span class="chip">torque</span><span class="chip">service kit</span></div></div>
+        <div class="tab-body">
+          <p class="code">23.02.07</p>
+          <h3 data-en="Automotive Service & Repair">Техобслуживание и ремонт автотранспортных средств</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Teach the language of modern car service: from diagnostics to handing the car back to the client.</p>
+            <p><b>Focus:</b> Engine and systems vocabulary, service checklists, customer dialogue in the workshop.</p>
+            <p><b>Result:</b> Students explain repairs and read English service manuals.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course teaches the English of a modern car service, from diagnostics to handing the car back. We learn engine and systems vocabulary, read service checklists and manuals, and practise the master-client dialogue. Role-plays cover booking, estimating, repair and after-service advice. Students can explain any repair in English that both colleagues and customers understand.</p><p class="pres-ru"><b>RU.</b> Этот курс учит английскому современного автосервиса — от диагностики до выдачи машины клиенту. Осваиваем лексику двигателя и систем, читаем чек-листы ТО и мануалы, тренируем диалог «мастер — клиент». Ролевые игры охватывают запись, оценку работ, ремонт и советы после обслуживания. Студенты могут объяснить любой ремонт на английском, понятном и коллегам, и заказчикам.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab3"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: устройство автомобиля</li><li>Диалог «Мастер — клиент»</li><li>Задание: чек-лист ТО на английском</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — английский</a></li><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li><li><a href="https://school-collection.edu.ru/" target="_blank" rel="noopener">Единая коллекция ЦОР</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab4" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-05.jpg" alt="Оператор оборудования швейного производства" loading="lazy">
+          <div class="chips"><span class="chip">seam</span><span class="chip">fabric</span><span class="chip">pattern</span><span class="chip">quality control</span></div></div>
+        <div class="tab-body">
+          <p class="code">29.01.34</p>
+          <h3 data-en="Sewing Production Operator">Оператор оборудования швейного производства</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Cover the English of sewing shops: fabrics, machines, patterns and quality control.</p>
+            <p><b>Focus:</b> Textile vocabulary, job instructions, describing defects and finished products.</p>
+            <p><b>Result:</b> Students read sewing instructions and discuss production in English.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course covers the English of sewing production: fabrics, machines, patterns and quality control. We study textile vocabulary, read job instructions and technical descriptions of garments, and discuss defects professionally. Practice is built on real factory situations, from receiving fabric to final check. Students can read sewing instructions and discuss production processes in English.</p><p class="pres-ru"><b>RU.</b> Этот курс охватывает английский швейного производства: ткани, машины, лекала и контроль качества. Изучаем текстильную лексику, читаем производственные задания и технические описания изделий, учимся профессионально обсуждать дефекты. Практика построена на реальных ситуациях фабрики — от приёмки ткани до финальной проверки. Студенты читают швейные инструкции и обсуждают производство на английском.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab4"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: ткани и швейное дело</li><li>Задание: техническое описание изделия</li><li>Диалог «оператор — контролёр»</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ — английский</a></li><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — английский</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab5" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-06.jpg" alt="Технология переработки древесины" loading="lazy">
+          <div class="chips"><span class="chip">timber</span><span class="chip">sawmill</span><span class="chip">board</span><span class="chip">moisture</span></div></div>
+        <div class="tab-body">
+          <p class="code">35.02.18 / 35.02.03</p>
+          <h3 data-en="Wood Processing Technology">Технология переработки древесины</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Teach the English of wood processing: from raw timber to finished boards and furniture.</p>
+            <p><b>Focus:</b> Materials vocabulary, equipment manuals, safety rules of the sawmill.</p>
+            <p><b>Result:</b> Students describe wood properties and production stages in English.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course introduces the English of wood processing, from raw timber to finished boards and furniture. We learn the vocabulary of wood species, sawmill equipment and moisture control, and read machine manuals and safety rules. Practical tasks include describing production stages and quality of materials. Graduates can talk about wood technology confidently in a professional setting.</p><p class="pres-ru"><b>RU.</b> Этот курс знакомит с английским деревообработки — от сырой древесины до готовых плит и мебели. Изучаем лексику пород дерева, оборудования пилорамы и контроля влажности, читаем мануалы к станкам и правила безопасности. Практические задания включают описание этапов производства и качества материалов. Выпускники уверенно говорят о технологии древесины на профессиональном английском.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab5"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: лес и деревообработка</li><li>Задание: читаем инструкцию к станку</li><li>Диалог на производстве</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — английский</a></li><li><a href="https://window.edu.ru/" target="_blank" rel="noopener">«Единое окно»</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab6" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-07.jpg" alt="Экономика и бухгалтерский учёт" loading="lazy">
+          <div class="chips"><span class="chip">invoice</span><span class="chip">balance sheet</span><span class="chip">assets</span><span class="chip">profit</span></div></div>
+        <div class="tab-body">
+          <p class="code">38.02.01</p>
+          <h3 data-en="Economics & Accounting">Экономика и бухгалтерский учёт</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Prepare students to work with financial documents and business conversations in English.</p>
+            <p><b>Focus:</b> Accounting terms, invoices and balance sheets, business meeting phrases.</p>
+            <p><b>Result:</b> Students read and fill in financial documents in English.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course prepares students to work with financial documents in English. We master accounting terms, invoices and balance sheets, and practise business meeting phrases and client correspondence. Realistic tasks include filling in invoices and describing company finances. Students finish the course ready to handle everyday accounting communication in English.</p><p class="pres-ru"><b>RU.</b> Этот курс готовит к работе с финансовыми документами на английском. Осваиваем бухгалтерские термины, инвойсы и балансы, тренируем фразы деловых встреч и переписку с клиентами. Практические задания включают заполнение инвойсов и описание финансов компании. К концу курса студенты готовы вести повседневное бухгалтерское общение на английском.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab6"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: бухгалтерия и финансы</li><li>Задание: заполняем invoice</li><li>Диалог «бухгалтер — клиент»</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ — экономика и английский</a></li><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — английский</a></li><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab7" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-08.jpg" alt="Правоохранительная деятельность" loading="lazy">
+          <div class="chips"><span class="chip">law</span><span class="chip">evidence</span><span class="chip">warrant</span><span class="chip">statement</span></div></div>
+        <div class="tab-body">
+          <p class="code">40.02.02</p>
+          <h3 data-en="Law Enforcement">Правоохранительная деятельность</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Build the English of law enforcement: legal terms, reports and professional communication.</p>
+            <p><b>Focus:</b> Legal vocabulary, formal statements, role-play of official situations.</p>
+            <p><b>Result:</b> Students write short reports and use formal English style.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course builds the English of law enforcement work: legal terms, reports and official communication. We study vocabulary of crime and procedure, write formal statements and reports, and take part in role-plays of real situations. Special attention is given to formal style and precise wording. Students can write short reports and speak in official situations in correct English.</p><p class="pres-ru"><b>RU.</b> Этот курс формирует английский правоохранительной работы: юридические термины, рапорты и официальное общение. Изучаем лексику преступлений и процедур, составляем официальные заявления и рапорты, участвуем в ролевых играх реальных ситуаций. Особое внимание — формальному стилю и точности формулировок. Студенты пишут краткие рапорты и говорят в официальных ситуациях на правильном английском.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab7"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: право и правопорядок</li><li>Задание: официальное рапорт-сообщение</li><li>Ролевая игра «патруль»</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ — английский</a></li><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li><li><a href="https://native-english.ru/" target="_blank" rel="noopener">Native English</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab8" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-09.jpg" alt="Повар, кондитер" loading="lazy">
+          <div class="chips"><span class="chip">recipe</span><span class="chip">knead</span><span class="chip">chiffonade</span><span class="chip">mise en place</span></div></div>
+        <div class="tab-body">
+          <p class="code">43.01.09</p>
+          <h3 data-en="Cooking & Confectionery">Повар, кондитер</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Master kitchen English: recipes, equipment, food safety and service phrases.</p>
+            <p><b>Focus:</b> Kitchen verbs and products, reading recipes, dialogue with guests.</p>
+            <p><b>Result:</b> Students cook, describe dishes and take orders in English.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course masters kitchen English: recipes, equipment, food safety and service. We learn kitchen verbs and products, read and translate recipes, and practise waiter-guest dialogues. Practical tasks include describing dishes and taking orders in real time. Students can work in an international kitchen and serve guests in English.</p><p class="pres-ru"><b>RU.</b> Этот курс осваивает английский кухни: рецепты, оборудование, безопасность продуктов и сервис. Учим кухонные глаголы и продукты, читаем и переводим рецепты, отрабатываем диалоги «официант — гость». Практика включает описание блюд и приём заказов в реальном времени. Студенты могут работать на международной кухне и обслуживать гостей на английском.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab8"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: кухня и продукты</li><li>Задание: переводим рецепт</li><li>Диалог «официант — гость»</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — английский</a></li><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ — английский</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab9" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-10.jpg" alt="Туризм и гостеприимство" loading="lazy">
+          <div class="chips"><span class="chip">check-in</span><span class="chip">booking</span><span class="chip">concierge</span><span class="chip">itinerary</span></div></div>
+        <div class="tab-body">
+          <p class="code">43.02.16</p>
+          <h3 data-en="Tourism & Hospitality">Туризм и гостеприимство</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Train hotel and tourism English: from greeting a guest to handling complaints.</p>
+            <p><b>Focus:</b> Front-desk dialogues, bookings and itineraries, polite customer service.</p>
+            <p><b>Result:</b> Students welcome guests and solve typical situations in English.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course trains hotel and tourism English, from greeting a guest to handling complaints. We practise front-desk dialogues, bookings and itineraries, and polite customer service phrases. Case studies cover check-in, special requests and difficult situations. Students can welcome international guests and solve typical problems in English.</p><p class="pres-ru"><b>RU.</b> Этот курс тренирует английский отеля и туризма — от встречи гостя до работы с жалобами. Отрабатываем диалоги ресепшн, бронирования и маршруты, учим вежливые фразы сервиса. Кейсы охватывают заселение, особые пожелания и сложные ситуации. Студенты могут принимать иностранных гостей и решать типичные проблемы на английском.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab9"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: гостеприимство</li><li>Диалоги ресепшн: check-in / complaints</li><li>Задание: маршрут дня для туриста</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li><li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik — английский</a></li><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ — английский</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab10" data-tab>
+      <div class="tab-grid">
+        <div class="tab-photo"><img src="course-11.jpg" alt="Дошкольное образование" loading="lazy">
+          <div class="chips"><span class="chip">nursery rhymes</span><span class="chip">crafts</span><span class="chip">circle time</span><span class="chip">games</span></div></div>
+        <div class="tab-body">
+          <p class="code">44.02.01</p>
+          <h3 data-en="Preschool Education">Дошкольное образование</h3>
+          <div class="mini">
+            <p><b>Goal:</b> Give future teachers simple English for games, songs and everyday classroom talk.</p>
+            <p><b>Focus:</b> Classroom phrases, songs and rhymes, describing games and activities.</p>
+            <p><b>Result:</b> Students lead games and mini-lessons in simple English.</p>
+          </div>
+          <div class="course-pres"><h4 data-en="Course mini-presentation">Мини-презентация курса</h4><p class="pres-en"><b>EN.</b> This course gives future teachers simple English for games, songs and everyday classroom talk. We learn classroom phrases, nursery rhymes and vocabulary for crafts and outdoor play. Students practise leading circle time, games and mini-lessons. The result is confidence to use English with children every day.</p><p class="pres-ru"><b>RU.</b> Этот курс даёт будущим воспитателям простой английский для игр, песен и повседневного общения в группе. Учим фразы занятий, детские рифмовки и лексику для поделок и прогулок. Студенты тренируются проводить утренний круг, игры и мини-уроки. Результат — уверенность в том, чтобы использовать английский с детьми каждый день.</p></div><div class="quiz-block"><h4 data-en="Final test">Итоговый тест</h4><div id="quiz-tab10"></div></div><h4 data-en="Useful materials">Полезные материалы</h4>
+          <ul><li>Глоссарий EN–RU: детская и занятия</li><li>Подборка песен и рифмовок</li><li>Сценарий мини-урока на англ.</li><li>Мини-тест по терминологии</li></ul>
+          
+          <h4 data-en="Useful resources">Полезные ресурсы</h4>
+          <ul><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ — английский</a></li><li><a href="https://school-collection.edu.ru/" target="_blank" rel="noopener">Единая коллекция ЦОР</a></li><li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a></li></ul>
+        </div>
+      </div>
+    </div>
+</section>
+
+
+
+<section id="tests">
+  <span class="section-label" data-en="Final tests">Итоговые тесты</span>
+  <h2 data-en="Test yourself in each specialty">Проверьте себя по каждой специальности</h2>
+  <p data-en="Five questions per specialty with instant feedback. You can retake the test any number of times.">Пять вопросов по каждой специальности с мгновенной проверкой. Тест можно пересдавать сколько угодно раз.</p>
+  <div class="tests-grid">
+<div class="test-card"><p class="code">09.02.06</p><h3 data-en="Network & Systems Administration">Сетевое и системное администрирование</h3><button class="btn small" onclick="openQuiz('tab0')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">15.01.05</p><h3 data-en="Welding Production">Сварочное производство</h3><button class="btn small" onclick="openQuiz('tab1')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">23.02.01</p><h3 data-en="Transport & Logistics">Организация перевозок и управление на транспорте</h3><button class="btn small" onclick="openQuiz('tab2')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">23.02.07</p><h3 data-en="Vehicle Maintenance & Repair">Техобслуживание и ремонт автотранспортных средств</h3><button class="btn small" onclick="openQuiz('tab3')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">29.01.34</p><h3 data-en="Sewing Equipment Operator">Оператор оборудования швейного производства</h3><button class="btn small" onclick="openQuiz('tab4')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">35.02.18 / 35.02.03</p><h3 data-en="Wood Processing Technology">Технология переработки древесины</h3><button class="btn small" onclick="openQuiz('tab5')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">38.02.01</p><h3 data-en="Economics & Accounting">Экономика и бухгалтерский учёт</h3><button class="btn small" onclick="openQuiz('tab6')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">40.02.02</p><h3 data-en="Law Enforcement">Правоохранительная деятельность</h3><button class="btn small" onclick="openQuiz('tab7')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">43.01.09</p><h3 data-en="Cooking & Confectionery">Повар, кондитер</h3><button class="btn small" onclick="openQuiz('tab8')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">43.02.16</p><h3 data-en="Tourism & Hospitality">Туризм и гостеприимство</h3><button class="btn small" onclick="openQuiz('tab9')" data-en="Take the test">Пройти тест</button></div><div class="test-card"><p class="code">44.02.01</p><h3 data-en="Preschool Education">Дошкольное образование</h3><button class="btn small" onclick="openQuiz('tab10')" data-en="Take the test">Пройти тест</button></div>
+  </div>
+</section>
+
+<section id="materials">
+  <span class="section-label" data-en="Study materials">Учебные материалы</span>
+  <h2 data-en="Study materials for students">Учебные материалы для студентов</h2>
+  <ul>
+    <li><b data-en="Grammar">Грамматика</b> — <span data-en="tables, exercises and tests by topic">таблицы, упражнения и тесты по темам</span></li>
+    <li><b data-en="Professional vocabulary">Профессиональная лексика</b> — <span data-en="glossaries EN–RU for each major">глоссарии EN–RU по каждой специальности</span></li>
+    <li><b data-en="Practice">Практика</b> — <span data-en="role-plays, dialogues and case tasks">ролевые игры, диалоги и кейсы</span></li>
+    <li><b data-en="Exams">Контроль</b> — <span data-en="checklists and final-test preparation">чек-листы и подготовка к итоговому тесту</span></li>
+  </ul>
+  
+</section>
+
+<section id="method">
+  <span class="section-label" data-en="Method toolbox">Методическая копилка</span>
+  <h2 data-en="For fellow teachers">Для коллег-преподавателей</h2>
+  <ul>
+    <li><span data-en="Lesson plans for ESP classes">Планы уроков ESP-занятий</span></li>
+    <li><span data-en="Interactive tasks and games">Интерактивные задания и игры</span></li>
+    <li><span data-en="Assessment sheets and rubrics">Оценочные листы и критерии</span></li>
+  </ul>
+</section>
+
+
+
+<section id="resources">
+  <span class="section-label" data-en="Useful resources">Полезные ресурсы</span>
+  <h2 data-en="Resources and libraries">Ресурсы и библиотеки</h2>
+  <h3 data-en="Study libraries">Библиотеки учебной литературы</h3>
+  <div class="resource-cols"><ul><li><a href="https://urait.ru/quiz/run-final-test/51A10820-B459-436F-9E71-8B8E3939FE5E" target="_blank" rel="noopener">Урайт — итоговый тест по английскому</a></li><li><a href="https://urait.ru/" target="_blank" rel="noopener">Урайт — электронная библиотека</a></li><li><a href="https://e.lanbook.com/" target="_blank" rel="noopener">ЭБС «Лань»</a></li><li><a href="https://znanium.com/" target="_blank" rel="noopener">«Знаниум»</a></li><li><a href="https://biblioclub.ru/" target="_blank" rel="noopener">«Библиоклуб»</a></li><li><a href="https://book.ru/" target="_blank" rel="noopener">BOOK.ru</a></li><li><a href="https://academy-m.ru/" target="_blank" rel="noopener">Электронная библиотека издательства «Академия»</a></li><li><a href="https://knorus.ru/" target="_blank" rel="noopener">«КноРус»</a></li><li><a href="https://rusneb.ru/" target="_blank" rel="noopener">Национальная электронная библиотека</a></li><li><a href="https://rsl.ru/" target="_blank" rel="noopener">Российская государственная библиотека</a></li><li><a href="https://window.edu.ru/" target="_blank" rel="noopener">«Единое окно» — window.edu.ru</a></li><li><a href="https://school-collection.edu.ru/" target="_blank" rel="noopener">Единая коллекция цифровых образовательных ресурсов</a></li><li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">Российская электронная школа</a></li><li><a href="https://elibrary.ru/" target="_blank" rel="noopener">eLIBRARY.ru</a></li></ul></div>
+  <h3 data-en="Daily practice">Ежедневная практика</h3>
+  <ul>
+    <li><a href="https://lingualeo.com/ru" target="_blank" rel="noopener">LinguaLeo</a> — <span data-en="vocabulary trainer with professional word sets">тренажёр лексики с профессиональными наборами слов</span></li>
+    <li><a href="https://stepik.org/" target="_blank" rel="noopener">Stepik</a> — <span data-en="free English and subject courses">бесплатные курсы английского и профильных тем</span></li>
+    <li><a href="https://resh.edu.ru/" target="_blank" rel="noopener">РЭШ</a> — <span data-en="Russian e-school: lessons and courses">российская электронная школа: уроки и курсы</span></li>
+  </ul>
+</section>
+
+
+
+<footer>
+  <b>Kalinina Maria</b> · <span data-en="English for Specific Purposes">Английский для специальных целей</span><br>
+
+  <span data-en="Photos: from the teacher&#39;s archive">Фото: из архива преподавателя</span>
+</footer>
+
+<script>
+function toggleLang() {
+  var btn = document.getElementById('langBtn');
+  var toEn = btn.textContent === 'EN';
+  document.documentElement.lang = toEn ? 'en' : 'ru';
+  document.querySelectorAll('[data-en]').forEach(function(el) {
+    var r = el.getAttribute('data-ru'), e = el.getAttribute('data-en');
+    if (toEn) { el.setAttribute('data-ru', el.textContent.trim()); el.textContent = e; }
+    else if (r) { el.textContent = r; }
+  });
+  document.querySelectorAll('[data-ph]').forEach(function(el) {
+    var r = el.getAttribute('data-ph'), e = el.getAttribute('data-ph-en');
+    if (toEn) { el.setAttribute('data-ph', el.getAttribute('placeholder')); el.setAttribute('placeholder', e); }
+    else { el.setAttribute('placeholder', r); }
+  });
+  btn.textContent = toEn ? 'RU' : 'EN';
+  document.querySelectorAll('[data-target]').forEach(function(b) { b.textContent = toEn ? b.getAttribute('data-en') : b.getAttribute('data-ru') || b.textContent; });
+}
+document.querySelectorAll('[data-target]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('[data-target]').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('[data-tab]').forEach(function(p) { p.classList.remove('active'); });
+    var id = btn.getAttribute('data-target');
+    document.getElementById(id).classList.add('active');
+    if (!document.getElementById('quiz-' + id).firstChild) renderQuiz(id);
+  });
+});
+
+</script>
+
+<script>
+var QUIZZES = {"tab0": [["A period when a server works without interruption is called ___.", "Период бесперебойной работы сервера называется ___", ["uptime", "downtime", "upload"], 0], ["A system that blocks unauthorized access to a network is a ___.", "Система, блокирующая несанкционированный доступ к сети — это ___", ["screensaver", "firewall", "password field"], 1], ["To copy files to a server means to ___ them.", "Скопировать файлы на сервер — значит ___ их", ["delete", "compress", "upload"], 2], ["A step-by-step guide for users is called a ___.", "Пошаговое руководство для пользователей — это ___", ["manual", "monitor", "mailbox"], 0], ["«Please reboot the server» means…", "«Please reboot the server» означает…", ["включите свет", "перезагрузите сервер", "удалите файлы"], 1]], "tab1": [["The metal rod used for arc welding is called an ___.", "Металлический стержень для дуговой сварки называется ___", ["electrode", "eraser", "engine"], 0], ["The line where two metal pieces are joined is a weld ___.", "Линия соединения двух металлических деталей — это сварной ___", ["season", "scheme", "seam"], 2], ["Protective gear for the eyes and face is a welding ___.", "Защита для глаз и лица — это сварочный ___", ["hammer", "helmet", "hamper"], 1], ["Rust and dirt must be ___ from the metal before welding.", "Ржавчину и грязь нужно ___ с металла перед сваркой", ["returned", "removed", "renewed"], 1], ["«Check the weld for defects» means…", "«Check the weld for defects» означает…", ["проверьте шов на дефекты", "покрасьте шов", "отрежьте шов"], 0]], "tab2": [["A document listing goods being transported is a ___.", "Документ со списком перевозимого груза — это ___", ["wallet", "waybill", "workbook"], 1], ["The items being shipped are called a ___.", "Отправляемые товары называются ___", ["consulate", "council", "consignment"], 2], ["The planned path of a journey is the ___.", "Запланированный путь следования — это ___", ["route", "roof", "routine"], 0], ["To send off goods is to ___ them.", "Отправить груз — значит ___ его", ["dispute", "dismiss", "dispatch"], 2], ["«The consignment arrived on time» means…", "«The consignment arrived on time» означает…", ["товар утерян", "партия товара прибыла вовремя", "товар задержан на неделю"], 1]], "tab3": [["Finding out what is wrong with a car is called ___.", "Выявление неисправностей автомобиля — это ___", ["decoration", "diagnostics", "delivery"], 1], ["The part that converts fuel into motion is the ___.", "Часть, превращающая топливо в движение, — это ___", ["engine", "envelope", "encoder"], 0], ["A wrench for tightening bolts to exact tightness is a ___ wrench.", "Ключ для затяжки болтов с точным усилием — это ___ ключ", ["ticket", "turbo", "torque"], 2], ["A set of tools for a specific job is a service ___.", "Набор инструментов для конкретной работы — это сервисный ___", ["kit", "key", "kind"], 0], ["«The engine runs smoothly» means…", "«The engine runs smoothly» означает…", ["двигатель сломан", "двигатель работает ровно", "двигатель нужно заменить"], 1]], "tab4": [["A line of stitches joining fabric is a ___.", "Строчка, соединяющая ткань, — это ___", ["seat", "seam", "seal"], 1], ["Cloth for making clothes is called ___.", "Ткань для изготовления одежды называется ___", ["fabric", "furniture", "fuel"], 0], ["A paper template for cutting clothes is a ___.", "Бумажный шаблон для раскроя одежды — это ___", ["parcel", "pallet", "pattern"], 2], ["Checking finished items is quality ___.", "Проверка готовых изделий — это контроль ___", ["college", "control", "comment"], 1], ["«The seam is crooked» means…", "«The seam is crooked» означает…", ["шов прочный", "шов прошёл контроль", "шов неровный"], 2]], "tab5": [["Raw wood from logs is called ___.", "Необработанная древесина из брёвен называется ___", ["tile", "timber", "tin"], 1], ["A factory where logs are cut into boards is a ___.", "Завод, где брёвна распиливают на доски, — это ___", ["showroom", "sandpit", "sawmill"], 2], ["Wood cut into flat pieces is called ___.", "Древесина, распиленная на плоские куски, называется ___", ["board", "bolt", "bottle"], 0], ["The amount of water in wood is its ___ content.", "Количество воды в древесине — это её ___ содержание", ["moisture", "motion", "mountain"], 0], ["«Season the boards before use» means…", "«Season the boards before use» означает…", ["посолите доски", "просушите доски перед использованием", "покрасьте доски"], 1]], "tab6": [["A document requesting payment is an ___.", "Документ с требованием оплаты — это ___", ["invoice", "insurance", "insight"], 0], ["A report of assets and liabilities is the balance ___.", "Отчёт об активах и обязательствах — это бухгалтерский ___", ["shift", "sheet", "shop"], 1], ["Things a company owns are its ___.", "Имущество компании — это её ___", ["ancestors", "assistants", "assets"], 2], ["Money a business earns is ___.", "Заработанные компанией деньги — это ___", ["process", "profit", "promise"], 1], ["«Assets equal liabilities» means…", "«Assets equal liabilities» означает…", ["активы равны обязательствам", "активы утеряны", "активы выросли вдвое"], 0]], "tab7": [["The body of rules society follows is the ___.", "Свод правил, по которым живёт общество, — это ___", ["law", "lawn", "lab"], 0], ["Proof used in court is called ___.", "Доказательства, используемые в суде, называются ___", ["elevator", "evidence", "elegance"], 1], ["A document allowing search or arrest is a ___.", "Документ, дающий право на обыск или арест, — это ___", ["wardrobe", "warranty", "warrant"], 2], ["A written official report is a ___.", "Письменный официальный рапорт — это ___", ["statement", "station", "statue"], 0], ["«File a report with the duty officer» means…", "«File a report with the duty officer» означает…", ["спрячьте рапорт", "подайте рапорт дежурному офицеру", "уничтожьте рапорт"], 1]], "tab8": [["A set of instructions for cooking is a ___.", "Набор инструкций для приготовления блюда — это ___", ["receipt", "recipe", "record"], 1], ["To work dough with hands is to ___ it.", "Разминать тесто руками — значит ___ его", ["knit", "know", "knead"], 2], ["Thinly sliced leafy greens are called ___.", "Тонко нарезанные листовые овощи называются ___", ["chiffonade", "chiffon", "chiffonier"], 0], ["Preparing and arranging ingredients before cooking is ___ en place.", "Подготовка и раскладка ингредиентов до готовки — это ___ en place", ["maze", "miss", "mise"], 2], ["«Knead the dough for five minutes» means…", "«Knead the dough for five minutes» означает…", ["кипятите тесто пять минут", "вымешивайте тесто пять минут", "заморозьте тесто"], 1]], "tab9": [["Arriving and registering at a hotel is ___.", "Прибытие и регистрация в отеле — это ___", ["check-up", "check-out", "check-in"], 2], ["A reservation of a room is a ___.", "Бронирование номера — это ___", ["booking", "blessing", "bucket"], 0], ["A hotel employee helping guests is a ___.", "Сотрудник отеля, помогающий гостям, — это ___", ["carpenter", "concierge", "conductor"], 1], ["A detailed travel plan is an ___.", "Подробный план путешествия — это ___", ["ingredient", "identity", "itinerary"], 2], ["«How may I assist you?» means…", "«How may I assist you?» означает…", ["где выход?", "чем я могу вам помочь?", "ваш паспорт, пожалуйста"], 1]], "tab10": [["Short children's songs with rhymes are ___.", "Короткие детские песни с рифмами — это ___", ["nursery rhymes", "nursery schools", "nurse calls"], 0], ["Activities with scissors, glue and paper are ___.", "Занятия с ножницами, клеем и бумагой — это ___", ["crashes", "crafts", "crates"], 1], ["The daily group meeting called «___ time» brings children together.", "Ежедневный сбор группы называется «___ time»", ["circus", "circular", "circle"], 2], ["Activities children play following rules are ___.", "Занятия детей по правилам называются ___", ["games", "gears", "gifts"], 0], ["«Let's sit in a circle for story time» means…", "«Let's sit in a circle for story time» означает…", ["сядем в круг на время сказки", "разойдитесь по домам", "выйдем из круга"], 0]]};
+function renderQuiz(tabId) {
+  var data = QUIZZES[tabId]; if (!data) return;
+  var area = document.getElementById('quiz-' + tabId); if (!area) return;
+  var html = '<div class="q-progress" data-en="Question 1 of 5">Вопрос 1 из 5</div>';
+  data.forEach(function(item, qi) {
+    html += '<div class="q" data-done="0"><p><b>' + (qi + 1) + '. ' + item[0] + '</b></p><p class="q-ru">' + item[1] + '</p>';
+    item[2].forEach(function(opt, oi) {
+      html += '<button type="button" class="opt" data-ok="' + (oi === item[3] ? 1 : 0) + '">' + opt + '</button>';
+    });
+    html += '</div>';
+  });
+  html += '<div class="q-result" style="display:none"></div>';
+  html += '<button type="button" class="btn small quiz-restart" onclick="renderQuiz(\'' + tabId + '\')" data-en="Try again">Пройти ещё раз</button>';
+  area.innerHTML = html;
+  var answered = 0, correct = 0, total = data.length;
+  var progress = area.querySelector('.q-progress'), result = area.querySelector('.q-result');
+  area.querySelectorAll('.q').forEach(function(qEl) {
+    var opts = qEl.querySelectorAll('.opt');
+    opts.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        if (qEl.getAttribute('data-done') === '1') return;
+        qEl.setAttribute('data-done', '1');
+        var isOk = btn.getAttribute('data-ok') === '1';
+        if (isOk) { btn.classList.add('correct'); correct++; }
+        else {
+          btn.classList.add('wrong');
+          opts.forEach(function(o) { if (o.getAttribute('data-ok') === '1') o.classList.add('correct'); });
+        }
+        opts.forEach(function(o) { o.disabled = true; });
+        answered++;
+        progress.textContent = 'Вопрос ' + answered + ' из ' + total;
+        if (answered === total) {
+          var msg;
+          if (correct === total) msg = 'Отличный результат! Excellent!';
+          else if (correct >= total - 1) msg = 'Хороший результат! Good job!';
+          else msg = 'Стоит повторить глоссарий и попробовать ещё раз. Review the glossary and try again!';
+          result.textContent = 'Результат: ' + correct + ' из ' + total + ' · ' + msg;
+          result.style.display = 'block';
+        }
+      });
+    });
+  });
+}
+function openQuiz(tabId) {
+  var btn = document.querySelector('.tab-btn[data-target="' + tabId + '"]');
+  if (btn) btn.click();
+  renderQuiz(tabId);
+  var block = document.getElementById('quiz-' + tabId);
+  if (block) setTimeout(function() { block.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+}
+document.querySelector('[data-target]').click();
+</script>
+</body>
+</html>
